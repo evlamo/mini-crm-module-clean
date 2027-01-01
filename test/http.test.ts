@@ -67,6 +67,13 @@ test("bad origin, oversized body, wrong format and stale revision are refused", 
   assert.match(await csv.text(), /^company,alias/);
   assert.match(csv.headers.get("content-disposition") ?? "", /attachment/);
 });
+test("an address that cannot be read is not reported as a database failure", async (t) => {
+  const { url } = await local(t);
+  const r = await fetch(`${url}//`);
+  assert.equal(r.status, 400);
+  assert.equal(await r.text(), "Open the local address shown at startup.");
+  assert.equal((await fetch(url)).status, 200);
+});
 test("file persists across restart and seed is not replayed", async (t) => {
   const file = join(mkdtempSync(join(tmpdir(), "mini-crm-")), "test.sqlite");
   const a = await start({ file, port: 0 });

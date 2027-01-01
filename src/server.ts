@@ -76,7 +76,8 @@ export async function start(opts: Options) {
         (req.headers.origin && req.headers.origin !== url)
       )
         return reply(403, "Open the local address shown at startup.");
-      const target = new URL(req.url ?? "/", url);
+      const target = URL.parse(req.url ?? "/", url);
+      if (!target) return reply(400, "Open the local address shown at startup.");
       const path = target.pathname;
       if (req.method === "GET") {
         if (path === "/favicon.ico") return reply(204, "");

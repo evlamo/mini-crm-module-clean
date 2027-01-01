@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2027-01-01)
+
+- Fixed: an address the app cannot read, such as one ending in two slashes, now gets a plain request error. It used to blame the database.
+
 ## 1.0.0 (2027-01-01)
 
 - Added a local directory of fictional companies and role aliases with CSV import and export.
