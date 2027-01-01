@@ -1,0 +1,26 @@
+{
+  "name": "mini-crm-module-clean",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "build": "tsc",
+    "test": "node --test test/*.test.ts",
+    "smoke": "node --test test/smoke.ts",
+    "check": "biome check --error-on-warnings src test public && npm run build && npm test && npm run smoke"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "24.19.5",
+    "playwright": "1.66.1",
+    "typescript": "6.0.3"
+  },
+  "dependencies": {
+    "csv-parse": "7.0.3"
+  }
+}
